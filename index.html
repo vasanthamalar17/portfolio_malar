@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vasantha Malar — AI & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0c0f;
+  --surface:#111318;
+  --surface2:#161a20;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#e8eaf0;
+  --muted:#7a7f8e;
+  --accent:#5ce6b5;
+  --accent2:#3dd4a0;
+  --accent-dim:rgba(92,230,181,0.1);
+  --accent-dim2:rgba(92,230,181,0.06);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.4
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 4rem;
+  background:rgba(10,12,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--text);letter-spacing:0.03em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-size:0.8rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 4rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-eyebrow{
+  font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-eyebrow::before{content:'';display:inline-block;width:40px;height:1px;background:var(--accent)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:1.05;
+  color:var(--text);margin-bottom:0.2em;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-subtitle{
+  font-size:1rem;font-weight:300;color:var(--muted);max-width:500px;
+  margin-bottom:3rem;line-height:1.8;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;background:var(--accent);color:#0a0c0f;
+  font-family:var(--sans);font-size:0.82rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.85rem 2rem;background:transparent;color:var(--text);
+  font-family:var(--sans);font-size:0.82rem;font-weight:400;letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border:1px solid var(--border2);
+  transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* HERO BG DECORATION */
+.hero-bg{
+  position:absolute;right:-200px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(92,230,181,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(92,230,181,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(92,230,181,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 60% 80% at 80% 50%,black,transparent);
+  pointer-events:none;
+}
+.hero-stats{
+  position:absolute;bottom:3rem;right:4rem;
+  display:flex;gap:3rem;
+  animation:fadeUp 0.8s 0.5s ease both;
+}
+.hero-stat .num{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--text)}
+.hero-stat .num span{color:var(--accent);font-style:italic}
+.hero-stat .lbl{font-size:0.72rem;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+
+/* SECTION BASE */
+section{padding:6rem 4rem;position:relative;z-index:1}
+.section-label{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.section-label::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+.section-title{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;
+  color:var(--text);margin-bottom:3.5rem;line-height:1.15;
+}
+.section-title em{font-style:italic;color:var(--accent)}
+
+/* ABOUT / SKILLS */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{font-size:0.95rem;color:var(--muted);line-height:1.9;margin-bottom:1.2rem}
+.skills-list{display:flex;flex-direction:column;gap:1rem}
+.skill-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.25rem;
+  background:var(--surface);border:1px solid var(--border);
+  transition:border-color 0.3s,background 0.3s;
+}
+.skill-item:hover{border-color:var(--accent);background:var(--accent-dim2)}
+.skill-name{font-size:0.88rem;font-weight:400;color:var(--text)}
+.skill-tag{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)}
+.interest-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:2rem}
+.interest-chip{
+  padding:6px 14px;border:1px solid var(--border2);
+  font-size:0.76rem;font-weight:400;letter-spacing:0.05em;color:var(--muted);
+  transition:all 0.3s;
+}
+.interest-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+
+/* EXPERIENCE */
+.exp-item{
+  display:grid;grid-template-columns:180px 1fr;gap:3rem;
+  padding:2.5rem 0;border-top:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:1px solid var(--border)}
+.exp-left .year{font-size:0.78rem;font-weight:400;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem}
+.exp-left .type{
+  display:inline-block;padding:4px 10px;
+  background:var(--accent-dim);border:1px solid rgba(92,230,181,0.2);
+  font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);
+}
+.exp-right .role{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--text);margin-bottom:0.25rem}
+.exp-right .org{font-size:0.82rem;font-weight:400;letter-spacing:0.06em;color:var(--accent);margin-bottom:1rem}
+.exp-right ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.exp-right ul li{
+  font-size:0.88rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.7
+}
+.exp-right ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:0.8rem}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:2rem 2rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:border-color 0.4s,transform 0.3s;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  transform:scaleX(0);transition:transform 0.4s;transform-origin:left;
+}
+.project-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.project-card:hover::before{transform:scaleX(1)}
+.project-num{
+  font-family:var(--serif);font-size:3rem;font-weight:300;
+  color:rgba(92,230,181,0.08);position:absolute;top:1rem;right:1.5rem;line-height:1;
+}
+.project-tag{
+  display:inline-block;margin-bottom:1rem;padding:4px 12px;
+  background:var(--accent-dim);border:1px solid rgba(92,230,181,0.15);
+  font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);
+}
+.project-title{
+  font-family:var(--serif);font-size:1.5rem;font-weight:400;color:var(--text);
+  margin-bottom:1rem;line-height:1.3;
+}
+.project-desc{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.project-desc li{font-size:0.85rem;color:var(--muted);padding-left:1.2rem;position:relative;line-height:1.7}
+.project-desc li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* EDUCATION */
+.edu-timeline{display:flex;flex-direction:column;gap:0}
+.edu-item{
+  display:grid;grid-template-columns:180px 1fr;gap:3rem;
+  padding:2rem 0;border-top:1px solid var(--border);
+  position:relative;
+}
+.edu-item:last-child{border-bottom:1px solid var(--border)}
+.edu-year{font-size:0.78rem;font-weight:400;letter-spacing:0.1em;color:var(--muted);padding-top:4px}
+.edu-degree{font-family:var(--serif);font-size:1.4rem;font-weight:400;color:var(--text);margin-bottom:4px}
+.edu-school{font-size:0.85rem;font-weight:400;color:var(--accent);margin-bottom:0.5rem}
+.edu-score{
+  display:inline-block;padding:3px 12px;
+  border:1px solid var(--border2);font-size:0.75rem;
+  font-weight:500;color:var(--muted);letter-spacing:0.05em;
+}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.cert-card{
+  padding:1.5rem;background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:1rem;
+  transition:border-color 0.3s;
+}
+.cert-card:hover{border-color:var(--accent)}
+.cert-icon{
+  width:36px;height:36px;background:var(--accent-dim);border:1px solid rgba(92,230,181,0.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;
+}
+.cert-name{font-size:0.9rem;font-weight:400;color:var(--text);line-height:1.4}
+.cert-sub{font-size:0.75rem;font-weight:300;color:var(--muted);margin-top:2px}
+
+/* CONTACT / FOOTER */
+.contact{
+  padding:6rem 4rem;background:var(--surface);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.contact-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--text);line-height:1.2}
+.contact-title em{font-style:italic;color:var(--accent)}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;
+  background:var(--bg);border:1px solid var(--border);text-decoration:none;
+  transition:border-color 0.3s;
+}
+.contact-link:hover{border-color:var(--accent)}
+.contact-link .cl-icon{font-size:1rem;color:var(--accent)}
+.contact-link .cl-label{font-size:0.72rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.contact-link .cl-val{font-size:0.9rem;font-weight:400;color:var(--text)}
+footer{
+  padding:1.5rem 4rem;background:var(--bg);border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-size:0.75rem;color:var(--muted)}
+footer .footer-name{font-family:var(--serif);font-size:0.9rem;font-style:italic;color:var(--accent)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:0 4rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:1rem 2rem}
+  .nav-links{display:none}
+  .hero{padding:7rem 2rem 3rem}
+  .hero-stats{position:static;margin-top:3rem;gap:2rem}
+  section{padding:4rem 2rem}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .exp-item,.edu-item{grid-template-columns:1fr;gap:0.5rem}
+  .certs-grid{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;padding:4rem 2rem;gap:2rem}
+  footer{flex-direction:column;gap:0.5rem;padding:1.5rem 2rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Vasantha <span>Malar</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">AI & Data Science Engineer</div>
+  <h1>Vasantha<br><em>Malar</em></h1>
+  <p class="hero-subtitle">B.Tech student specialising in Artificial Intelligence and Data Science — building intelligent systems, predictive models, and data-driven insights.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">View Projects →</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">8.0<span>3</span></div><div class="lbl">CGPA</div></div>
+    <div class="hero-stat"><div class="num"><span>2</span></div><div class="lbl">Projects</div></div>
+    <div class="hero-stat"><div class="num"><span>4</span></div><div class="lbl">Certifications</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT & SKILLS -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">Skills &amp; <em>Interests</em></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm Vasantha Malar, an AI &amp; Data Science engineering student at Krishnasamy College of Engineering and Technology, affiliated with Anna University, Tamil Nadu.</p>
+      <p>My work sits at the intersection of machine learning and real-world data — from preprocessing raw datasets and engineering features to building predictive models and communicating findings through interactive dashboards.</p>
+      <p>I'm driven by a curiosity for intelligent systems and a desire to turn complex data into meaningful decisions.</p>
+      <div class="interest-wrap">
+        <span class="interest-chip">Artificial Intelligence</span>
+        <span class="interest-chip">Machine Learning</span>
+        <span class="interest-chip">Deep Learning</span>
+        <span class="interest-chip">Data Analytics</span>
+        <span class="interest-chip">Computer Vision</span>
+        <span class="interest-chip">NLP</span>
+      </div>
+    </div>
+    <div class="skills-list reveal">
+      <div class="skill-item"><span class="skill-name">Python</span><span class="skill-tag">Primary Language</span></div>
+      <div class="skill-item"><span class="skill-name">Pandas &amp; NumPy</span><span class="skill-tag">Data Analysis</span></div>
+      <div class="skill-item"><span class="skill-name">Machine Learning</span><span class="skill-tag">Modelling</span></div>
+      <div class="skill-item"><span class="skill-name">Power BI</span><span class="skill-tag">Visualisation</span></div>
+      <div class="skill-item"><span class="skill-name">MySQL</span><span class="skill-tag">Database</span></div>
+      <div class="skill-item"><span class="skill-name">Git &amp; GitHub</span><span class="skill-tag">Version Control</span></div>
+      <div class="skill-item"><span class="skill-name">Java &amp; C</span><span class="skill-tag">Programming</span></div>
+      <div class="skill-item"><span class="skill-name">Microsoft Excel</span><span class="skill-tag">Spreadsheets</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">Work <em>History</em></div>
+  <div class="exp-item reveal">
+    <div class="exp-left">
+      <div class="year">2024 – 2025</div>
+      <div class="type">Internship</div>
+    </div>
+    <div class="exp-right">
+      <div class="role">AI &amp; Data Science Intern</div>
+      <div class="org">Industry Internship · Tamil Nadu</div>
+      <ul>
+        <li>Worked on data preprocessing pipelines and exploratory data analysis for structured datasets.</li>
+        <li>Built and evaluated machine learning models for classification and prediction tasks.</li>
+        <li>Created professional reports and interactive visualisations to communicate findings to stakeholders.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Selected <em>Work</em></div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div class="project-tag">Machine Learning</div>
+      <div class="project-title">Student Performance Prediction</div>
+      <ul class="project-desc">
+        <li>Developed a predictive ML model to forecast student academic outcomes from historical data.</li>
+        <li>Applied feature engineering and preprocessing techniques to improve dataset quality.</li>
+        <li>Improved prediction accuracy through comparative evaluation of classification algorithms.</li>
+      </ul>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-num">02</div>
+      <div class="project-tag">Python · Power BI</div>
+      <div class="project-title">Sales Data Analytics Dashboard</div>
+      <ul class="project-desc">
+        <li>Analysed sales datasets using Python (Pandas, NumPy) for data wrangling and insight extraction.</li>
+        <li>Built interactive dashboards and automated reports in Power BI for business stakeholders.</li>
+        <li>Translated raw data into actionable business insights to support strategic decision-making.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic <em>Background</em></div>
+  <div class="edu-timeline">
+    <div class="edu-item reveal">
+      <div class="edu-year">2024 – 2026</div>
+      <div>
+        <div class="edu-degree">B.Tech — Artificial Intelligence &amp; Data Science</div>
+        <div class="edu-school">Krishnasamy College of Engineering &amp; Technology · Anna University</div>
+        <div class="edu-score">CGPA: 8.03</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2023 – 2024</div>
+      <div>
+        <div class="edu-degree">Higher Secondary Certificate (HSC)</div>
+        <div class="edu-school">St. Anne's Girls Higher Secondary School</div>
+        <div class="edu-score">80%</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2021 – 2022</div>
+      <div>
+        <div class="edu-degree">Secondary School Leaving Certificate (SSLC)</div>
+        <div class="edu-school">St. Anne's Girls Higher Secondary School</div>
+        <div class="edu-score">80%</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:4rem">
+    <div class="section-label" style="margin-bottom:1.5rem">Certifications</div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🐍</div>
+        <div><div class="cert-name">Python Programming</div><div class="cert-sub">Certification</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🤖</div>
+        <div><div class="cert-name">Machine Learning Fundamentals</div><div class="cert-sub">Certification</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">📊</div>
+        <div><div class="cert-name">Data Science with Python</div><div class="cert-sub">Certification</div></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🧠</div>
+        <div><div class="cert-name">Artificial Intelligence Fundamentals</div><div class="cert-sub">Certification</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+  <div>
+    <div class="section-label" style="margin-bottom:1rem">Contact</div>
+    <div class="contact-title">Let's work<br><em>together.</em></div>
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:malar22@gmail.com" class="contact-link">
+      <span class="cl-icon">✉</span>
+      <div><div class="cl-label">Email</div><div class="cl-val">malar22@gmail.com</div></div>
+    </a>
+    <a href="https://linkedin.com" class="contact-link" target="_blank">
+      <span class="cl-icon">in</span>
+      <div><div class="cl-label">LinkedIn</div><div class="cl-val">linkedin.com/in/vasanthamalar</div></div>
+    </a>
+    <a class="contact-link">
+      <span class="cl-icon">📍</span>
+      <div><div class="cl-label">Location</div><div class="cl-val">Tamil Nadu, India</div></div>
+    </a>
+    <a href="tel:+91XXXXXXXXXX" class="contact-link">
+      <span class="cl-icon">☏</span>
+      <div><div class="cl-label">Phone</div><div class="cl-val">+91 XXXXXXXXXX</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Vasantha Malar. All rights reserved.</p>
+  <div class="footer-name">Vasantha Malar</div>
+  <p style="font-size:0.72rem">Tamil Nadu, India · malar22@gmail.com</p>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
